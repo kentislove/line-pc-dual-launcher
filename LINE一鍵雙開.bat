@@ -1,63 +1,59 @@
 @echo off
-@chcp 65001 >nul
-title LINE é›»è…¦ç‰ˆä¸€éµé›™é–‹å·¥å…·
+title LINE ¹q¸£ª©¤@ÁäÂù¶}¤u¨ã
 
 echo ======================================================
-echo          LINE é›»è…¦ç‰ˆä¸€éµé›™é–‹å·¥å…· (è‡ªå‹•æª¢æ¸¬èˆ‡å•Ÿå‹•)
+echo          LINE ¹q¸£ª©¤@ÁäÂù¶}¤u¨ã (¦Û°ÊÀË´ú»P±Ò°Ê)
 echo ======================================================
 echo.
 
-:: æ­¥é©Ÿä¸€ï¼šè‡ªå‹•åµæ¸¬é›»è…¦ä¸Šçš„ LINE å®‰è£è·¯å¾‘
+REM ¨BÆJ¤@¡G¦Û°Ê°»´ú¹q¸£¤Wªº LINE ¦w¸Ë¦ì¸m
 set "LINE_EXE="
 if exist "%LocalAppData%\LINE\bin\LINE.exe" set "LINE_EXE=%LocalAppData%\LINE\bin\LINE.exe"
 if exist "%LocalAppData%\LINE\bin\current\LINE.exe" set "LINE_EXE=%LocalAppData%\LINE\bin\current\LINE.exe"
-if exist "C:\Program Files\LINE\bin\LINE.exe" set "LINE_EXE=C:\Program Files\LINE\bin\LINE.exe"
-if exist "C:\Program Files (x86)\LINE\bin\LINE.exe" set "LINE_EXE=C:\Program Files (x86)\LINE\bin\LINE.exe"
+if exist "%ProgramFiles%\LINE\bin\LINE.exe" set "LINE_EXE=%ProgramFiles%\LINE\bin\LINE.exe"
+if exist "%ProgramFiles(x86)%\LINE\bin\LINE.exe" set "LINE_EXE=%ProgramFiles(x86)%\LINE\bin\LINE.exe"
 
-if "%LINE_EXE%"=="" (
-    echo ã€éŒ¯èª¤æç¤ºã€‘åœ¨é€™å°é›»è…¦ä¸Šæ‰¾ä¸åˆ° LINE é›»è…¦ç‰ˆï¼
-    echo è«‹å…ˆç¢ºèªé€™å°é›»è…¦æ˜¯å¦å·²ç¶“å®‰è£å¥½å®˜æ–¹çš„ LINE é›»è…¦ç‰ˆã€‚
-    echo.
-    pause
-    exit /b
-)
+if "%LINE_EXE%"=="" goto NO_LINE
 
-:: æ­¥é©ŸäºŒï¼šè‡ªå‹•åµæ¸¬æ²™ç›’éš”é›¢è»Ÿé«” (Sandboxie-Plus)
+REM ¨BÆJ¤G¡G¦Û°Ê°»´ú¨F²°¹jÂ÷³nÅé
 set "SANDBOX_EXE="
 if exist "C:\Program Files\Sandboxie-Plus\Start.exe" set "SANDBOX_EXE=C:\Program Files\Sandboxie-Plus\Start.exe"
 if exist "C:\Program Files\Sandboxie\Start.exe" set "SANDBOX_EXE=C:\Program Files\Sandboxie\Start.exe"
 if exist "%ProgramFiles%\Sandboxie-Plus\Start.exe" set "SANDBOX_EXE=%ProgramFiles%\Sandboxie-Plus\Start.exe"
 
-:: æ­¥é©Ÿä¸‰ï¼šå¦‚æžœå°šæœªå®‰è£æ²™ç›’ï¼Œè²¼å¿ƒå¼•å°Žå®‰è£
-if "%SANDBOX_EXE%"=="" (
-    echo ã€æº«é¦¨æé†’ã€‘åµæ¸¬åˆ°é€™å°é›»è…¦ç›®å‰ã€Œå°šæœªå®‰è£éš”é›¢å·¥å…· (Sandboxie-Plus)ã€ï¼
-    echo ------------------------------------------------------------------
-    echo ç‚ºä»€éº¼éœ€è¦é€™å€‹ï¼Ÿ
-    echo å› ç‚º LINE åŽŸå» æœ‰é˜²è­·é™åˆ¶ï¼Œå¿…é ˆé€éŽå…è²»é–‹æºçš„æ²™ç›’å·¥å…·é€²è¡Œéš”é›¢ï¼Œ
-    echo æ‰èƒ½åœ¨åŒä¸€å°é›»è…¦å®‰å…¨é–‹å‡ºç¬¬äºŒå€‹äº’ä¸æ‰“æž¶çš„ LINE è¦–çª—ã€‚
-    echo ------------------------------------------------------------------
-    echo.
-    echo è«‹å•æ˜¯å¦è¦ç«‹åˆ»é–‹å•Ÿå®˜æ–¹å®‰å…¨ä¸‹è¼‰ç¶²ç«™ï¼Ÿ
-    set /p user_choice="è«‹è¼¸å…¥ Y (é–‹å•Ÿä¸‹è¼‰ç¶²é ) æˆ– N (é›¢é–‹)ï¼Œç„¶å¾ŒæŒ‰ Enter: "
-    if /i "%user_choice%"=="Y" (
-        start https://sandboxie-plus.com/downloads/
-        echo.
-        echo å·²ç‚ºæ‚¨é–‹å•Ÿç€è¦½å™¨å‰å¾€ä¸‹è¼‰é é¢ï¼
-        echo è«‹ä¸‹è¼‰å®‰è£å®Œæˆå¾Œï¼Œå†æ¬¡é»žæ“Šæœ¬æŒ‰éˆ•ï¼Œå°±èƒ½æ°¸é äº«å—ä¸€éµé›™é–‹å›‰ï¼
-    )
-    echo.
-    pause
-    exit /b
-)
+if "%SANDBOX_EXE%"=="" goto NO_SANDBOX
 
-:: æ­¥é©Ÿå››ï¼šä¸€åˆ‡å°±ç·’ï¼Œä¸€éµé›™é–‹
-echo ã€å•Ÿå‹•ä¸­ã€‘æ­£åœ¨ç‚ºæ‚¨å•Ÿå‹•ç¬¬ä¸€å€‹ LINE (ä¸»å¸³è™Ÿ)...
+REM ¨BÆJ¤T¡G¤@¤Á´Nºü¡A±Ò°Ê¥D±b¸¹»P²Ä¤G±b¸¹
+echo ¡i±Ò°Ê¤¤¡j¥¿¦b¬°±z±Ò°Ê²Ä¤@­Ó LINE (¥D±b¸¹)...
 start "" "%LINE_EXE%"
 
-echo ã€å•Ÿå‹•ä¸­ã€‘æ­£åœ¨ç‚ºæ‚¨åœ¨ç¨ç«‹éš”é›¢ç®±ä¸­å•Ÿå‹•ç¬¬äºŒå€‹ LINE (ç¬¬äºŒå¸³è™Ÿ)...
+echo ¡i±Ò°Ê¤¤¡j¥¿¦b¬°±z¦b¿W¥ß¹jÂ÷½c¤¤±Ò°Ê²Ä¤G­Ó LINE (²Ä¤G±b¸¹)...
 start "" "%SANDBOX_EXE%" /box:DefaultBox "%LINE_EXE%"
 
 echo.
-echo ã€å®Œæˆã€‘å…©å€‹ LINE è¦–çª—å·²æˆåŠŸç‚ºæ‚¨å–šèµ·ï¼
+echo ¡i§¹¦¨¡j¨â­Ó LINE µøµ¡¤w¶¶§Q¬°±z³ê°_¡I
 timeout /t 3 >nul
-exit
+exit /b 0
+
+:NO_LINE
+echo ¡i¿ù»~´£¥Ü¡j¦b³o¥x¹q¸£¤W§ä¤£¨ì LINE ¹q¸£ª©¡I
+echo ½Ð¥ý½T»{³o¥x¹q¸£¬O§_¤w¸g¦w¸Ë¦n©x¤èªº LINE ¹q¸£ª©¡C
+echo.
+pause
+exit /b 1
+
+:NO_SANDBOX
+echo ¡i·ÅÄÉ´£¿ô¡j°»´ú¨ì³o¥x¹q¸£¥Ø«eÁÙ¥¼¦w¸Ë¹jÂ÷¤u¨ã (Sandboxie-Plus)¡I
+echo ------------------------------------------------------------------
+echo »¡©ú¡G
+echo ¦]¬° LINE ­ì¼t¦³¨¾Å@­­¨î¡A¥²¶·³z¹L§K¶O¶}·½ªº¨F²°¤u¨ã¶i¦æ¹jÂ÷¡A
+echo ¤~¯à¦b¦P¤@¥x¹q¸£¦w¥þ¶}¥X²Ä¤G­Ó¤¬¤£½Ä¬ðªº LINE µøµ¡¡C
+echo ------------------------------------------------------------------
+echo.
+echo ½Ð°Ý¬O§_­n¥ß¨è¶}±Ò©x¤è¦w¥þ¤U¸üºô¯¸¡H
+set /p user_choice="½Ð¿é¤J Y (¶}±Ò¤U¸üºô­¶) ©Î N (Â÷¶})¡AµM«á«ö Enter: "
+if /i "%user_choice%"=="Y" start https://sandboxie-plus.com/downloads/
+echo.
+echo ½Ð¤U¸ü¦w¸Ë§¹¦¨«á¡A¦A¦¸ÂIÀ»¥»«ö¶s¡A´N¯à¥Ã»·¨É¨ü¤@ÁäÂù¶}Åo¡I
+pause
+exit /b 1

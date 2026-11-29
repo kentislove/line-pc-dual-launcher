@@ -1,16 +1,15 @@
 @echo off
-@chcp 65001 >nul
-title 建立 LINE 雙開桌面捷徑
+title �إ� LINE ���}�ୱ���|
 
 echo ======================================================
-echo           正在為您建立 LINE 雙開桌面專屬捷徑
+echo           ���b���z�إ� LINE ���}�ୱ�M�ݱ��|
 echo ======================================================
 echo.
 
 powershell -ExecutionPolicy Bypass -File "%~dp0create_shortcut.ps1"
 
 echo.
-echo 【完成】桌面捷徑已建立！已自動套用專屬雙開圖示。
-echo 您可以直接回到桌面查看「LINE一鍵雙開」按鈕。
+echo �i�����j�ୱ���|�w�إߡI�w�۰ʮM�αM�����}�ϥܡC
+echo �z�i�H�����^��ୱ�d�ݡuLINE�@�����}�v���s�C
 echo.
 pause
