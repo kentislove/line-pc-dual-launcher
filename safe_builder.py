@@ -27,11 +27,7 @@ def scan_text_safety(text, label=""):
         print(f"[{label}] 恭喜！全文字元 100% 通過 Big5 安全檢查，無任何衝碼字！")
     return len(issues) == 0
 
-# 升級版 LINE一鍵雙開.bat 內容
-# 支援：
-# 1. 偵測本機是否已安裝 Sandboxie-Plus 或 Sandboxie-Classic
-# 2. 若未安裝，優先偵測當前資料夾內是否已有安裝檔 (如 Sandboxie-Classic-x64-v5.74.1.exe)
-# 3. 若有安裝檔，一鍵啟動內建安裝檔；若無，自動開啟官網下載頁
+# 全磁碟跨槽強固版 LINE一鍵雙開.bat 內容
 line_dual_bat = '''@echo off
 title LINE 電腦版一鍵雙開工具
 
@@ -40,30 +36,60 @@ echo          LINE 電腦版一鍵雙開工具 (自動檢測與啟動)
 echo ======================================================
 echo.
 
-REM 步驟一：自動偵測電腦上的 LINE 安裝位置
+REM 步驟一：自動偵測電腦上的 LINE 安裝位置與工作目錄
 set "LINE_EXE="
-if exist "%LocalAppData%\\LINE\\bin\\LINE.exe" set "LINE_EXE=%LocalAppData%\\LINE\\bin\\LINE.exe"
+set "LINE_DIR="
 if exist "%LocalAppData%\\LINE\\bin\\current\\LINE.exe" set "LINE_EXE=%LocalAppData%\\LINE\\bin\\current\\LINE.exe"
-if exist "%ProgramFiles%\\LINE\\bin\\LINE.exe" set "LINE_EXE=%ProgramFiles%\\LINE\\bin\\LINE.exe"
-if exist "%ProgramFiles(x86)%\\LINE\\bin\\LINE.exe" set "LINE_EXE=%ProgramFiles(x86)%\\LINE\\bin\\LINE.exe"
+if exist "%LocalAppData%\\LINE\\bin\\current\\LINE.exe" set "LINE_DIR=%LocalAppData%\\LINE\\bin\\current"
+if "%LINE_EXE%"=="" if exist "%LocalAppData%\\LINE\\bin\\LINE.exe" set "LINE_EXE=%LocalAppData%\\LINE\\bin\\LINE.exe"
+if "%LINE_DIR%"=="" if exist "%LocalAppData%\\LINE\\bin\\LINE.exe" set "LINE_DIR=%LocalAppData%\\LINE\\bin"
+if "%LINE_EXE%"=="" if exist "%ProgramFiles%\\LINE\\bin\\LINE.exe" set "LINE_EXE=%ProgramFiles%\\LINE\\bin\\LINE.exe"
+if "%LINE_DIR%"=="" if exist "%ProgramFiles%\\LINE\\bin\\LINE.exe" set "LINE_DIR=%ProgramFiles%\\LINE\\bin"
+if "%LINE_EXE%"=="" if exist "%ProgramFiles(x86)%\\LINE\\bin\\LINE.exe" set "LINE_EXE=%ProgramFiles(x86)%\\LINE\\bin\\LINE.exe"
+if "%LINE_DIR%"=="" if exist "%ProgramFiles(x86)%\\LINE\\bin\\LINE.exe" set "LINE_DIR=%ProgramFiles(x86)%\\LINE\\bin"
 
 if "%LINE_EXE%"=="" goto NO_LINE
 
-REM 步驟二：自動偵測沙盒隔離軟體 (Plus版 與 經典Classic版)
+REM 步驟二：全磁碟槽自動搜尋沙盒隔離軟體 (支援 C, D, E, F, G 槽與各版本)
 set "SANDBOX_EXE="
-if exist "C:\\Program Files\\Sandboxie-Plus\\Start.exe" set "SANDBOX_EXE=C:\\Program Files\\Sandboxie-Plus\\Start.exe"
-if exist "C:\\Program Files\\Sandboxie\\Start.exe" set "SANDBOX_EXE=C:\\Program Files\\Sandboxie\\Start.exe"
 if exist "%ProgramFiles%\\Sandboxie-Plus\\Start.exe" set "SANDBOX_EXE=%ProgramFiles%\\Sandboxie-Plus\\Start.exe"
 if exist "%ProgramFiles%\\Sandboxie\\Start.exe" set "SANDBOX_EXE=%ProgramFiles%\\Sandboxie\\Start.exe"
+if exist "%ProgramFiles(x86)%\\Sandboxie-Plus\\Start.exe" set "SANDBOX_EXE=%ProgramFiles(x86)%\\Sandboxie-Plus\\Start.exe"
+if exist "%ProgramFiles(x86)%\\Sandboxie\\Start.exe" set "SANDBOX_EXE=%ProgramFiles(x86)%\\Sandboxie\\Start.exe"
+
+if "%SANDBOX_EXE%"=="" if exist "C:\\Program Files\\Sandboxie\\Start.exe" set "SANDBOX_EXE=C:\\Program Files\\Sandboxie\\Start.exe"
+if "%SANDBOX_EXE%"=="" if exist "C:\\Program Files\\Sandboxie-Plus\\Start.exe" set "SANDBOX_EXE=C:\\Program Files\\Sandboxie-Plus\\Start.exe"
+if "%SANDBOX_EXE%"=="" if exist "C:\\Program Files (x86)\\Sandboxie\\Start.exe" set "SANDBOX_EXE=C:\\Program Files (x86)\\Sandboxie\\Start.exe"
+if "%SANDBOX_EXE%"=="" if exist "C:\\Sandboxie\\Start.exe" set "SANDBOX_EXE=C:\\Sandboxie\\Start.exe"
+
+if "%SANDBOX_EXE%"=="" if exist "D:\\Program Files\\Sandboxie\\Start.exe" set "SANDBOX_EXE=D:\\Program Files\\Sandboxie\\Start.exe"
+if "%SANDBOX_EXE%"=="" if exist "D:\\Program Files\\Sandboxie-Plus\\Start.exe" set "SANDBOX_EXE=D:\\Program Files\\Sandboxie-Plus\\Start.exe"
+if "%SANDBOX_EXE%"=="" if exist "D:\\Program Files (x86)\\Sandboxie\\Start.exe" set "SANDBOX_EXE=D:\\Program Files (x86)\\Sandboxie\\Start.exe"
+if "%SANDBOX_EXE%"=="" if exist "D:\\Sandboxie\\Start.exe" set "SANDBOX_EXE=D:\\Sandboxie\\Start.exe"
+
+if "%SANDBOX_EXE%"=="" if exist "E:\\Program Files\\Sandboxie\\Start.exe" set "SANDBOX_EXE=E:\\Program Files\\Sandboxie\\Start.exe"
+if "%SANDBOX_EXE%"=="" if exist "E:\\Program Files\\Sandboxie-Plus\\Start.exe" set "SANDBOX_EXE=E:\\Program Files\\Sandboxie-Plus\\Start.exe"
+if "%SANDBOX_EXE%"=="" if exist "E:\\Program Files (x86)\\Sandboxie\\Start.exe" set "SANDBOX_EXE=E:\\Program Files (x86)\\Sandboxie\\Start.exe"
+if "%SANDBOX_EXE%"=="" if exist "E:\\Sandboxie\\Start.exe" set "SANDBOX_EXE=E:\\Sandboxie\\Start.exe"
+
+if "%SANDBOX_EXE%"=="" if exist "F:\\Program Files\\Sandboxie\\Start.exe" set "SANDBOX_EXE=F:\\Program Files\\Sandboxie\\Start.exe"
+if "%SANDBOX_EXE%"=="" if exist "F:\\Program Files\\Sandboxie-Plus\\Start.exe" set "SANDBOX_EXE=F:\\Program Files\\Sandboxie-Plus\\Start.exe"
+if "%SANDBOX_EXE%"=="" if exist "F:\\Program Files (x86)\\Sandboxie\\Start.exe" set "SANDBOX_EXE=F:\\Program Files (x86)\\Sandboxie\\Start.exe"
+if "%SANDBOX_EXE%"=="" if exist "F:\\Sandboxie\\Start.exe" set "SANDBOX_EXE=F:\\Sandboxie\\Start.exe"
+
+if "%SANDBOX_EXE%"=="" if exist "G:\\Program Files\\Sandboxie\\Start.exe" set "SANDBOX_EXE=G:\\Program Files\\Sandboxie\\Start.exe"
+if "%SANDBOX_EXE%"=="" if exist "G:\\Program Files\\Sandboxie-Plus\\Start.exe" set "SANDBOX_EXE=G:\\Program Files\\Sandboxie-Plus\\Start.exe"
+if "%SANDBOX_EXE%"=="" if exist "G:\\Program Files (x86)\\Sandboxie\\Start.exe" set "SANDBOX_EXE=G:\\Program Files (x86)\\Sandboxie\\Start.exe"
+if "%SANDBOX_EXE%"=="" if exist "G:\\Sandboxie\\Start.exe" set "SANDBOX_EXE=G:\\Sandboxie\\Start.exe"
 
 if "%SANDBOX_EXE%"=="" goto NO_SANDBOX
 
-REM 步驟三：一切就緒，啟動主帳號與第二帳號
+REM 步驟三：一切就緒，以專屬工作目錄啟動雙帳號
 echo 【啟動中】正在為您啟動第一個 LINE (主帳號)...
-start "" "%LINE_EXE%"
+start "" /D "%LINE_DIR%" "%LINE_EXE%"
 
 echo 【啟動中】正在為您在獨立隔離箱中啟動第二個 LINE (第二帳號)...
-start "" "%SANDBOX_EXE%" /box:DefaultBox "%LINE_EXE%"
+start "" /D "%LINE_DIR%" "%SANDBOX_EXE%" /box:DefaultBox "%LINE_EXE%"
 
 echo.
 echo 【完成】兩個 LINE 視窗已順利為您喚起！
