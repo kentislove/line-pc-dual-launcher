@@ -6,17 +6,19 @@ echo          LINE 電腦版一鍵雙開工具 (自動檢測與啟動)
 echo ======================================================
 echo.
 
-REM 步驟一：自動偵測電腦上的 LINE 安裝位置與工作目錄
+REM 步驟一：自動偵測電腦上的 LINE 核心執行檔位置
 set "LINE_EXE="
-set "LINE_DIR="
 if exist "%LocalAppData%\LINE\bin\current\LINE.exe" set "LINE_EXE=%LocalAppData%\LINE\bin\current\LINE.exe"
-if exist "%LocalAppData%\LINE\bin\current\LINE.exe" set "LINE_DIR=%LocalAppData%\LINE\bin\current"
+if "%LINE_EXE%"=="" if exist "%LocalAppData%\LINE\bin\LineLauncher.exe" set "LINE_EXE=%LocalAppData%\LINE\bin\LineLauncher.exe"
 if "%LINE_EXE%"=="" if exist "%LocalAppData%\LINE\bin\LINE.exe" set "LINE_EXE=%LocalAppData%\LINE\bin\LINE.exe"
-if "%LINE_DIR%"=="" if exist "%LocalAppData%\LINE\bin\LINE.exe" set "LINE_DIR=%LocalAppData%\LINE\bin"
+
+if "%LINE_EXE%"=="" if exist "%ProgramFiles%\LINE\bin\current\LINE.exe" set "LINE_EXE=%ProgramFiles%\LINE\bin\current\LINE.exe"
+if "%LINE_EXE%"=="" if exist "%ProgramFiles%\LINE\bin\LineLauncher.exe" set "LINE_EXE=%ProgramFiles%\LINE\bin\LineLauncher.exe"
 if "%LINE_EXE%"=="" if exist "%ProgramFiles%\LINE\bin\LINE.exe" set "LINE_EXE=%ProgramFiles%\LINE\bin\LINE.exe"
-if "%LINE_DIR%"=="" if exist "%ProgramFiles%\LINE\bin\LINE.exe" set "LINE_DIR=%ProgramFiles%\LINE\bin"
+
+if "%LINE_EXE%"=="" if exist "%ProgramFiles(x86)%\LINE\bin\current\LINE.exe" set "LINE_EXE=%ProgramFiles(x86)%\LINE\bin\current\LINE.exe"
+if "%LINE_EXE%"=="" if exist "%ProgramFiles(x86)%\LINE\bin\LineLauncher.exe" set "LINE_EXE=%ProgramFiles(x86)%\LINE\bin\LineLauncher.exe"
 if "%LINE_EXE%"=="" if exist "%ProgramFiles(x86)%\LINE\bin\LINE.exe" set "LINE_EXE=%ProgramFiles(x86)%\LINE\bin\LINE.exe"
-if "%LINE_DIR%"=="" if exist "%ProgramFiles(x86)%\LINE\bin\LINE.exe" set "LINE_DIR=%ProgramFiles(x86)%\LINE\bin"
 
 if "%LINE_EXE%"=="" goto NO_LINE
 
@@ -54,12 +56,12 @@ if "%SANDBOX_EXE%"=="" if exist "G:\Sandboxie\Start.exe" set "SANDBOX_EXE=G:\San
 
 if "%SANDBOX_EXE%"=="" goto NO_SANDBOX
 
-REM 步驟三：一切就緒，以專屬工作目錄啟動雙帳號
+REM 步驟三：一切就緒，啟動主帳號與第二帳號
 echo 【啟動中】正在為您啟動第一個 LINE (主帳號)...
-start "" /D "%LINE_DIR%" "%LINE_EXE%"
+start "" "%LINE_EXE%"
 
 echo 【啟動中】正在為您在獨立隔離箱中啟動第二個 LINE (第二帳號)...
-start "" /D "%LINE_DIR%" "%SANDBOX_EXE%" /box:DefaultBox "%LINE_EXE%"
+"%SANDBOX_EXE%" /box:DefaultBox "%LINE_EXE%"
 
 echo.
 echo 【完成】兩個 LINE 視窗已順利為您喚起！
