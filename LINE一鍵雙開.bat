@@ -6,18 +6,18 @@ echo          LINE 電腦版一鍵雙開工具 (自動檢測與啟動)
 echo ======================================================
 echo.
 
-REM 步驟一：自動偵測電腦上的 LINE 核心執行檔位置
+REM 步驟一：自動偵測電腦上的 LINE 核心執行檔位置 (優先採用官方啟動器 LineLauncher)
 set "LINE_EXE="
-if exist "%LocalAppData%\LINE\bin\current\LINE.exe" set "LINE_EXE=%LocalAppData%\LINE\bin\current\LINE.exe"
-if "%LINE_EXE%"=="" if exist "%LocalAppData%\LINE\bin\LineLauncher.exe" set "LINE_EXE=%LocalAppData%\LINE\bin\LineLauncher.exe"
+if exist "%LocalAppData%\LINE\bin\LineLauncher.exe" set "LINE_EXE=%LocalAppData%\LINE\bin\LineLauncher.exe"
+if "%LINE_EXE%"=="" if exist "%LocalAppData%\LINE\bin\current\LINE.exe" set "LINE_EXE=%LocalAppData%\LINE\bin\current\LINE.exe"
 if "%LINE_EXE%"=="" if exist "%LocalAppData%\LINE\bin\LINE.exe" set "LINE_EXE=%LocalAppData%\LINE\bin\LINE.exe"
 
-if "%LINE_EXE%"=="" if exist "%ProgramFiles%\LINE\bin\current\LINE.exe" set "LINE_EXE=%ProgramFiles%\LINE\bin\current\LINE.exe"
 if "%LINE_EXE%"=="" if exist "%ProgramFiles%\LINE\bin\LineLauncher.exe" set "LINE_EXE=%ProgramFiles%\LINE\bin\LineLauncher.exe"
+if "%LINE_EXE%"=="" if exist "%ProgramFiles%\LINE\bin\current\LINE.exe" set "LINE_EXE=%ProgramFiles%\LINE\bin\current\LINE.exe"
 if "%LINE_EXE%"=="" if exist "%ProgramFiles%\LINE\bin\LINE.exe" set "LINE_EXE=%ProgramFiles%\LINE\bin\LINE.exe"
 
-if "%LINE_EXE%"=="" if exist "%ProgramFiles(x86)%\LINE\bin\current\LINE.exe" set "LINE_EXE=%ProgramFiles(x86)%\LINE\bin\current\LINE.exe"
 if "%LINE_EXE%"=="" if exist "%ProgramFiles(x86)%\LINE\bin\LineLauncher.exe" set "LINE_EXE=%ProgramFiles(x86)%\LINE\bin\LineLauncher.exe"
+if "%LINE_EXE%"=="" if exist "%ProgramFiles(x86)%\LINE\bin\current\LINE.exe" set "LINE_EXE=%ProgramFiles(x86)%\LINE\bin\current\LINE.exe"
 if "%LINE_EXE%"=="" if exist "%ProgramFiles(x86)%\LINE\bin\LINE.exe" set "LINE_EXE=%ProgramFiles(x86)%\LINE\bin\LINE.exe"
 
 if "%LINE_EXE%"=="" goto NO_LINE
@@ -64,7 +64,11 @@ echo 【啟動中】正在為您在獨立隔離箱中啟動第二個 LINE (第二帳號)...
 "%SANDBOX_EXE%" /box:DefaultBox "%LINE_EXE%"
 
 echo.
+echo ======================================================
 echo 【完成】兩個 LINE 視窗已順利為您喚起！
+echo 提示：第二個視窗外圍帶有亮色保護邊框，請安心登入。
+echo ======================================================
+echo 本視窗將於 3 秒後自動關閉...
 timeout /t 3 >nul
 exit /b 0
 

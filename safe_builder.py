@@ -27,7 +27,6 @@ def scan_text_safety(text, label=""):
         print(f"[{label}] 恭喜！全文字元 100% 通過 Big5 安全檢查，無任何衝碼字！")
     return len(issues) == 0
 
-# 全面剔除 start /D 引號轉義 Bug，改採原生直接調用 Start.exe 的純淨版批次檔
 line_dual_bat = '''@echo off
 title LINE 電腦版一鍵雙開工具
 
@@ -36,18 +35,18 @@ echo          LINE 電腦版一鍵雙開工具 (自動檢測與啟動)
 echo ======================================================
 echo.
 
-REM 步驟一：自動偵測電腦上的 LINE 核心執行檔位置
+REM 步驟一：自動偵測電腦上的 LINE 核心執行檔位置 (優先採用官方啟動器 LineLauncher)
 set "LINE_EXE="
-if exist "%LocalAppData%\\LINE\\bin\\current\\LINE.exe" set "LINE_EXE=%LocalAppData%\\LINE\\bin\\current\\LINE.exe"
-if "%LINE_EXE%"=="" if exist "%LocalAppData%\\LINE\\bin\\LineLauncher.exe" set "LINE_EXE=%LocalAppData%\\LINE\\bin\\LineLauncher.exe"
+if exist "%LocalAppData%\\LINE\\bin\\LineLauncher.exe" set "LINE_EXE=%LocalAppData%\\LINE\\bin\\LineLauncher.exe"
+if "%LINE_EXE%"=="" if exist "%LocalAppData%\\LINE\\bin\\current\\LINE.exe" set "LINE_EXE=%LocalAppData%\\LINE\\bin\\current\\LINE.exe"
 if "%LINE_EXE%"=="" if exist "%LocalAppData%\\LINE\\bin\\LINE.exe" set "LINE_EXE=%LocalAppData%\\LINE\\bin\\LINE.exe"
 
-if "%LINE_EXE%"=="" if exist "%ProgramFiles%\\LINE\\bin\\current\\LINE.exe" set "LINE_EXE=%ProgramFiles%\\LINE\\bin\\current\\LINE.exe"
 if "%LINE_EXE%"=="" if exist "%ProgramFiles%\\LINE\\bin\\LineLauncher.exe" set "LINE_EXE=%ProgramFiles%\\LINE\\bin\\LineLauncher.exe"
+if "%LINE_EXE%"=="" if exist "%ProgramFiles%\\LINE\\bin\\current\\LINE.exe" set "LINE_EXE=%ProgramFiles%\\LINE\\bin\\current\\LINE.exe"
 if "%LINE_EXE%"=="" if exist "%ProgramFiles%\\LINE\\bin\\LINE.exe" set "LINE_EXE=%ProgramFiles%\\LINE\\bin\\LINE.exe"
 
-if "%LINE_EXE%"=="" if exist "%ProgramFiles(x86)%\\LINE\\bin\\current\\LINE.exe" set "LINE_EXE=%ProgramFiles(x86)%\\LINE\\bin\\current\\LINE.exe"
 if "%LINE_EXE%"=="" if exist "%ProgramFiles(x86)%\\LINE\\bin\\LineLauncher.exe" set "LINE_EXE=%ProgramFiles(x86)%\\LINE\\bin\\LineLauncher.exe"
+if "%LINE_EXE%"=="" if exist "%ProgramFiles(x86)%\\LINE\\bin\\current\\LINE.exe" set "LINE_EXE=%ProgramFiles(x86)%\\LINE\\bin\\current\\LINE.exe"
 if "%LINE_EXE%"=="" if exist "%ProgramFiles(x86)%\\LINE\\bin\\LINE.exe" set "LINE_EXE=%ProgramFiles(x86)%\\LINE\\bin\\LINE.exe"
 
 if "%LINE_EXE%"=="" goto NO_LINE
@@ -94,7 +93,11 @@ echo 【啟動中】正在為您在獨立隔離箱中啟動第二個 LINE (第�
 "%SANDBOX_EXE%" /box:DefaultBox "%LINE_EXE%"
 
 echo.
+echo ======================================================
 echo 【完成】兩個 LINE 視窗已順利為您喚起！
+echo 提示：第二個視窗外圍帶有亮色保護邊框，請安心登入。
+echo ======================================================
+echo 本視窗將於 3 秒後自動關閉...
 timeout /t 3 >nul
 exit /b 0
 
@@ -148,7 +151,6 @@ pause
 exit /b 0
 '''
 
-# 建立桌面快捷圖示.bat 內容
 create_shortcut_bat = '''@echo off
 title 建立 LINE 雙開桌面快捷圖示
 
@@ -166,7 +168,6 @@ echo.
 pause
 '''
 
-# 執行衝碼安全掃描
 ok1 = scan_text_safety(line_dual_bat, "LINE一鍵雙開.bat")
 ok2 = scan_text_safety(create_shortcut_bat, "建立桌面快捷圖示.bat")
 
