@@ -10,8 +10,6 @@ def scan_text_safety(text, label=""):
         0x3E: '>',
         0x3C: '<'
     }
-    
-    # 逐字檢查中文字元之 Big5 位元組
     issues = []
     for char in text:
         if ord(char) > 127:
@@ -29,7 +27,11 @@ def scan_text_safety(text, label=""):
         print(f"[{label}] 恭喜！全文字元 100% 通過 Big5 安全檢查，無任何衝碼字！")
     return len(issues) == 0
 
-# 1. LINE一鍵雙開.bat 內容 (完全避開 徑、尚、回、功、許、蓋 等衝碼字，且採用 goto 標籤架構)
+# 升級版 LINE一鍵雙開.bat 內容
+# 支援：
+# 1. 偵測本機是否已安裝 Sandboxie-Plus 或 Sandboxie-Classic
+# 2. 若未安裝，優先偵測當前資料夾內是否已有安裝檔 (如 Sandboxie-Classic-x64-v5.74.1.exe)
+# 3. 若有安裝檔，一鍵啟動內建安裝檔；若無，自動開啟官網下載頁
 line_dual_bat = '''@echo off
 title LINE 電腦版一鍵雙開工具
 
@@ -47,11 +49,12 @@ if exist "%ProgramFiles(x86)%\\LINE\\bin\\LINE.exe" set "LINE_EXE=%ProgramFiles(
 
 if "%LINE_EXE%"=="" goto NO_LINE
 
-REM 步驟二：自動偵測沙盒隔離軟體
+REM 步驟二：自動偵測沙盒隔離軟體 (Plus版 與 經典Classic版)
 set "SANDBOX_EXE="
 if exist "C:\\Program Files\\Sandboxie-Plus\\Start.exe" set "SANDBOX_EXE=C:\\Program Files\\Sandboxie-Plus\\Start.exe"
 if exist "C:\\Program Files\\Sandboxie\\Start.exe" set "SANDBOX_EXE=C:\\Program Files\\Sandboxie\\Start.exe"
 if exist "%ProgramFiles%\\Sandboxie-Plus\\Start.exe" set "SANDBOX_EXE=%ProgramFiles%\\Sandboxie-Plus\\Start.exe"
+if exist "%ProgramFiles%\\Sandboxie\\Start.exe" set "SANDBOX_EXE=%ProgramFiles%\\Sandboxie\\Start.exe"
 
 if "%SANDBOX_EXE%"=="" goto NO_SANDBOX
 
@@ -75,7 +78,14 @@ pause
 exit /b 1
 
 :NO_SANDBOX
-echo 【溫馨提醒】偵測到這台電腦目前還未安裝隔離工具 (Sandboxie-Plus)！
+REM 檢查當前資料夾是否有內建的安裝檔
+set "LOCAL_INSTALLER="
+for %%F in ("%~dp0Sandboxie*.exe") do set "LOCAL_INSTALLER=%%~fF"
+
+if not "%LOCAL_INSTALLER%"=="" goto RUN_LOCAL_INSTALLER
+
+REM 資料夾內沒有安裝檔時的處理
+echo 【溫馨提醒】偵測到這台電腦目前還未安裝隔離工具 (Sandboxie)！
 echo ------------------------------------------------------------------
 echo 說明：
 echo 因為 LINE 原廠有防護限制，必須透過免費開源的沙盒工具進行隔離，
@@ -89,9 +99,28 @@ echo.
 echo 請下載安裝完成後，再次點擊本按鈕，就能永遠享受一鍵雙開囉！
 pause
 exit /b 1
+
+:RUN_LOCAL_INSTALLER
+echo 【貼心提示】偵測到這台電腦還未安裝隔離工具，但本資料夾已附帶正版安裝檔！
+echo ------------------------------------------------------------------
+echo 說明：
+echo 第一次在全新電腦使用時，只需花三十秒快速安裝隔離核心。
+echo 安裝完成後，以後只要點擊本按鈕就能永遠一鍵雙開！
+echo ------------------------------------------------------------------
+echo.
+echo 請問是否要立刻啟動安裝精靈？
+set /p run_choice="請輸入 Y (啟動安裝) 或 N (離開)，然後按 Enter: "
+if /i "%run_choice%"=="Y" (
+    echo 正在為您啟動安裝程式，請依畫面提示點選下一步完成安裝...
+    start "" "%LOCAL_INSTALLER%"
+)
+echo.
+echo 安裝完成後，請再次點擊本按鈕，即可享受一鍵雙開！
+pause
+exit /b 0
 '''
 
-# 2. 建立桌面快捷圖示.bat 內容 (檔名與內容避開「徑」字，改用「快捷圖示」)
+# 建立桌面快捷圖示.bat 內容
 create_shortcut_bat = '''@echo off
 title 建立 LINE 雙開桌面快捷圖示
 
@@ -109,14 +138,12 @@ echo.
 pause
 '''
 
-# 執行安全掃描
+# 執行衝碼安全掃描
 ok1 = scan_text_safety(line_dual_bat, "LINE一鍵雙開.bat")
 ok2 = scan_text_safety(create_shortcut_bat, "建立桌面快捷圖示.bat")
 
 if ok1 and ok2:
     target_dir = r"f:\雜記\LINE一鍵雙開分享工具"
-    
-    # 寫入 CP950 / Big5 編碼批次檔 (使用 CRLF 標準換行)
     p1 = os.path.join(target_dir, "LINE一鍵雙開.bat")
     with open(p1, "w", encoding="cp950", newline="\r\n") as f:
         f.write(line_dual_bat)

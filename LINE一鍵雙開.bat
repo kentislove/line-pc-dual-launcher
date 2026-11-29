@@ -15,11 +15,12 @@ if exist "%ProgramFiles(x86)%\LINE\bin\LINE.exe" set "LINE_EXE=%ProgramFiles(x86
 
 if "%LINE_EXE%"=="" goto NO_LINE
 
-REM 步驟二：自動偵測沙盒隔離軟體
+REM 步驟二：自動偵測沙盒隔離軟體 (Plus版 與 經典Classic版)
 set "SANDBOX_EXE="
 if exist "C:\Program Files\Sandboxie-Plus\Start.exe" set "SANDBOX_EXE=C:\Program Files\Sandboxie-Plus\Start.exe"
 if exist "C:\Program Files\Sandboxie\Start.exe" set "SANDBOX_EXE=C:\Program Files\Sandboxie\Start.exe"
 if exist "%ProgramFiles%\Sandboxie-Plus\Start.exe" set "SANDBOX_EXE=%ProgramFiles%\Sandboxie-Plus\Start.exe"
+if exist "%ProgramFiles%\Sandboxie\Start.exe" set "SANDBOX_EXE=%ProgramFiles%\Sandboxie\Start.exe"
 
 if "%SANDBOX_EXE%"=="" goto NO_SANDBOX
 
@@ -43,7 +44,14 @@ pause
 exit /b 1
 
 :NO_SANDBOX
-echo 【溫馨提醒】偵測到這台電腦目前還未安裝隔離工具 (Sandboxie-Plus)！
+REM 檢查當前資料夾是否有內建的安裝檔
+set "LOCAL_INSTALLER="
+for %%F in ("%~dp0Sandboxie*.exe") do set "LOCAL_INSTALLER=%%~fF"
+
+if not "%LOCAL_INSTALLER%"=="" goto RUN_LOCAL_INSTALLER
+
+REM 資料夾內沒有安裝檔時的處理
+echo 【溫馨提醒】偵測到這台電腦目前還未安裝隔離工具 (Sandboxie)！
 echo ------------------------------------------------------------------
 echo 說明：
 echo 因為 LINE 原廠有防護限制，必須透過免費開源的沙盒工具進行隔離，
@@ -57,3 +65,22 @@ echo.
 echo 請下載安裝完成後，再次點擊本按鈕，就能永遠享受一鍵雙開囉！
 pause
 exit /b 1
+
+:RUN_LOCAL_INSTALLER
+echo 【貼心提示】偵測到這台電腦還未安裝隔離工具，但本資料夾已附帶正版安裝檔！
+echo ------------------------------------------------------------------
+echo 說明：
+echo 第一次在全新電腦使用時，只需花三十秒快速安裝隔離核心。
+echo 安裝完成後，以後只要點擊本按鈕就能永遠一鍵雙開！
+echo ------------------------------------------------------------------
+echo.
+echo 請問是否要立刻啟動安裝精靈？
+set /p run_choice="請輸入 Y (啟動安裝) 或 N (離開)，然後按 Enter: "
+if /i "%run_choice%"=="Y" (
+    echo 正在為您啟動安裝程式，請依畫面提示點選下一步完成安裝...
+    start "" "%LOCAL_INSTALLER%"
+)
+echo.
+echo 安裝完成後，請再次點擊本按鈕，即可享受一鍵雙開！
+pause
+exit /b 0

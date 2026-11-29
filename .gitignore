@@ -28,6 +28,10 @@ Desktop.ini
 $RECYCLE.BIN/
 *.lnk
 
+# Release Archives & Binaries
+*.exe
+*.zip
+
 # Editor
 .vscode/
 .idea/
