@@ -35,10 +35,14 @@
 
 ## 🚀 快速上手教學
 
-### 步驟 1：下載本專案
-點擊本頁面上方的綠色按鈕 `Code` -> `Download ZIP`，並解壓縮至您喜歡的位置（例如 `D:\LINE雙開工具` 或桌面）。
+### 方式 A：推薦下載「離線全包懶人版」（含正版安裝核心）
+👉 **前往 [最新發行版 Releases v1.0.0](https://github.com/kentislove/line-pc-dual-launcher/releases/tag/v1.0.0)** 下載 `LINE_PC_Dual_Launcher_v1.0.0_Offline.zip`。
+* 內附官方正版 `Sandboxie-Classic` 隔離核心（約 3 MB）。
+* 解壓縮後雙擊 `LINE一鍵雙開.bat`，若未安裝會自動提示按 `Y` 一鍵啟動安裝，**完全不需另外上網搜尋或下載**！
 
-### 步驟 2：初次準備（只需執行一次）
+---
+
+### 方式 B：手動準備流程（純代碼版）
 雙開的核心原理是透過開源的沙盒工具做隔離：
 * 請先確認電腦已安裝開源的 [Sandboxie-Plus](https://sandboxie-plus.com/downloads/)（一路點下一步安裝即可）。
 * 如果您未安裝，直接執行 `LINE一鍵雙開.bat`，腳本也會自動引導您前往下載。
